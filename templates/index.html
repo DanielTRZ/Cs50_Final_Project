@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Formularz filtrów -->
+    <form id="filters-form" class="filters-form">
+        <div class="input-group">
+            <i class="fas fa-search"></i>
+            <input type="text" name="query" id="query-input" data-i18n-placeholder="searchPlaceholder">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-map-marker-alt"></i>
+            <input type="text" name="location" id="location-input" data-i18n-placeholder="locationPlaceholder">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-briefcase"></i>
+            <select name="job_type" id="job-type-select">
+                <option value="" data-i18n="jobTypePlaceholder"></option>
+                {% for type in unique_job_types %}
+                <option value="{{ type }}">{{ type }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-user-tie"></i>
+            <select name="experience_level" id="experience-select">
+                <option value="" data-i18n="experiencePlaceholder"></option>
+                {% for exp in unique_experience_levels %}
+                <option value="{{ exp }}">{{ exp }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-users"></i>
+            <select name="inclusion" id="inclusion-select">
+                <option value="" data-i18n="inclusionPlaceholder"></option>
+                {% for tag in all_inclusion_tags %}
+                <option value="{{ tag }}">{{ tag }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+
+    <!-- Ulubione -->
+    <section id="favorites-section" class="content-section" style="display: none;">
+        <h2><i class="fas fa-heart"></i> <span data-i18n="favoritesTitle"></span></h2>
+        <div id="favorites-list" class="job-list">
+            <p class="no-results" data-i18n="favoritesNoResults"></p>
+        </div>
+    </section>
+
+    <!-- Oferty -->
+    <div id="job-list-container">
+        <div id="job-list">
+            <div class="loading-spinner" id="spinner"></div>
+        </div>
+        <div class="show-more-container">
+            <button id="show-more-btn" class="show-more-btn" data-i18n="showMore">Pokaż więcej ↓</button>
+        </div>
+    </div>
+
+    <!-- Quiz -->
+    <section id="quiz-section" class="content-section">
+        <h2><i class="fas fa-question-circle"></i> <span data-i18n="quizTitle"></span></h2>
+        <div id="quiz-container">
+            <div id="quiz-start-screen">
+                <button id="start-quiz-btn" class="quiz-start-btn" data-i18n="startQuiz">Rozpocznij quiz i sprawdź swoją wiedzę!</button>
+            </div>
+            <div id="quiz-main-screen" style="display: none;">
+                <div id="quiz-header">
+                    <span id="question-counter"></span>
+                    <button id="finish-quiz-btn" class="quiz-nav-btn quiz-finish-btn" data-i18n="finishQuiz">Zakończ quiz ❌</button>
+                </div>
+                <div id="quiz-form" class="quiz-form"></div>
+                <div id="quiz-navigation">
+                    <button id="prev-question-btn" class="quiz-nav-btn" data-i18n="prevQuestion">← Poprzednie pytanie</button>
+                    <button id="next-question-btn" class="quiz-nav-btn" data-i18n="nextQuestion">Następne pytanie →</button>
+                </div>
+            </div>
+            <div id="quiz-summary-screen" style="display: none;">
+                <div class="summary-content">
+                    <h3 class="pixel-art-title" data-i18n="quizSummary">Podsumowanie quizu</h3>
+                    <div id="score-hearts"></div>
+                    <p id="quiz-score-text"></p>
+                    <div class="summary-buttons">
+                        <button id="repeat-quiz-btn" class="summary-btn retry-btn" data-i18n="repeatQuiz">SPRÓBUJ PONOWNIE</button>
+                    </div>
+                    <div class="summary-tip">
+                        <i class="fas fa-lightbulb"></i> <span data-i18n="quizTip">Wskazówka: Uważaj na pułapki!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerty -->
+    <section id="alerts-section" class="content-section">
+        <h2><i class="fas fa-bell"></i> <span data-i18n="alertsTitle"></span></h2>
+        <p data-i18n="alertsSubtitle"></p>
+        <form id="alerts-form" class="alerts-form">
+            <div class="input-group">
+                <label for="email-input" class="sr-only">Email</label>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <input type="email" id="email-input" name="email" placeholder="np. jan.kowalski@example.com" data-i18n-placeholder="emailPlaceholder" required>
+            </div>
+            <button type="submit" class="subscribe-button">
+                <i class="fas fa-paper-plane"></i> <span data-i18n="subscribeButton"></span>
+            </button>
+            <div id="alert-message" class="alert-message" style="display: none;"></div>
+        </form>
+    </section>
+
+    <!-- Zasoby -->
+    <section id="resources-section" class="content-section">
+        <h2><i class="fas fa-hands-helping"></i> <span data-i18n="resourcesSectionTitle"></span></h2>
+        <p data-i18n="resourcesSubtitle"></p>
+        <ul class="resources-list">
+            <li>
+                <a href="https://kampania.org.pl/" target="_blank">
+                    <i class="fas fa-rainbow"></i> <span data-i18n="kphName"></span>
+                </a>
+                <span data-i18n="kphDescription"></span>
+            </li>
+            <li>
+                <a href="https://fundacjacentrum.pl/" target="_blank">
+                    <i class="fab fa-accessible-icon"></i> <span data-i18n="fundacjaIntegracjaName"></span>
+                </a>
+                <span data-i18n="fundacjaIntegracjaDescription"></span>
+            </li>
+            <li>
+                <a href="https://www.amnesty.org.pl/" target="_blank">
+                    <i class="fas fa-globe"></i> <span data-i18n="amnestyName"></span>
+                </a>
+                <span data-i18n="amnestyDescription"></span>
+            </li>
+        </ul>
+    </section>
+{% endblock %}

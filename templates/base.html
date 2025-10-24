@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}🌈 Oferty pracy inkluzywne{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>
+            <i class="fas fa-rainbow"></i> <span data-i18n="appTitle"></span>
+            <div class="controls-container">
+                <div class="accessibility-controls">
+                    <button id="accessibility-toggle" data-i18n-title="accessibilityToggle" aria-label="Toggle high contrast"><i class="fas fa-universal-access"></i></button>
+                    <button id="font-increase" data-i18n-title="fontIncrease" aria-label="Increase font size"><i class="fas fa-plus"></i></button>
+                    <button id="font-decrease" data-i18n-title="fontDecrease" aria-label="Decrease font size"><i class="fas fa-minus"></i></button>
+                    <button id="lang-pl" class="lang-button" aria-label="Switch to Polish">PL</button>
+                    <button id="lang-en" class="lang-button" aria-label="Switch to English">EN</button>
+                </div>
+                <div class="user-controls">
+                    {% if current_user.is_authenticated %}
+                        {% if request.endpoint in ['my_account', 'about_me', 'my_cv', 'saved_jobs', 'my_applications'] %}
+                            <a href="{{ url_for('index') }}" class="auth-link" data-i18n="homePage">Strona główna</a>
+                        {% endif %}
+                        <a href="{{ url_for('my_account') }}" class="auth-link" data-i18n="myAccount">Moje konto</a>
+                        <a href="{{ url_for('logout') }}" class="auth-link" data-i18n="logout">Wyloguj</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="auth-link" data-i18n="login">Login</a>
+                        <a href="{{ url_for('register') }}" class="auth-link" data-i18n="register">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </h1>
+        <p data-i18n="appSubtitle"></p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashed-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" data-i18n="{{ message }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<div id="custom-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+    <p id="modal-message"></p>
+  </div>
+</div>
+
+<div id="confirmation-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true">
+    <div class="modal-content">
+        <p id="confirmation-message"></p>
+        <div class="confirmation-buttons">
+            <button id="confirm-yes" data-i18n="yesButton">Tak</button>
+            <button id="confirm-no" data-i18n="noButton">Nie</button>
+        </div>
+    </div>
+</div>
+
+<a id="back-to-top-btn" class="back-to-top-btn" title="Go to top">↑</a>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

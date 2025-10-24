@@ -1,0 +1,53 @@
+
+[
+  {
+    "question": "Co to jest zaimki neutralne płciowo?",
+    "options": {
+      "a": "Służą do zwracania się do osób niebinarnych.",
+      "b": "Używane tylko w języku angielskim.",
+      "c": "Używane wyłącznie w formalnych tekstach."
+    },
+    "correct_answer": "a",
+    "explanation": "Zaimki neutralne płciowo, takie jak 'ono' w języku polskim, są używane, gdy płeć danej osoby nie jest znana lub gdy odnosi się ona do osoby niebinarnej."
+  },
+  {
+    "question": "Co oznacza 'inkluzywne miejsce pracy'?",
+    "options": {
+      "a": "Wszyscy pracują w jednym pomieszczeniu.",
+      "b": "Firma zatrudnia tylko osoby o podobnych poglądach.",
+      "c": "Miejsce, w którym różnorodność jest doceniana i każdy czuje się szanowany."
+    },
+    "correct_answer": "c",
+    "explanation": "Inkluzywne miejsce pracy to takie, które akceptuje, docenia i celebruje różnorodność swoich pracowników, niezależnie od ich pochodzenia, płci, wieku czy orientacji."
+  },
+  {
+    "question": "Czym jest 'dyskryminacja' w kontekście zatrudnienia?",
+    "options": {
+      "a": "Faworyzowanie kandydata z większym doświadczeniem.",
+      "b": "Niesprawiedliwe traktowanie kandydata ze względu na jego cechy, takie jak płeć, wiek lub pochodzenie.",
+      "c": "Proces selekcji, w którym wybiera się najbardziej odpowiednią osobę na stanowisko."
+    },
+    "correct_answer": "b",
+    "explanation": "Dyskryminacja w zatrudnieniu to niesprawiedliwe traktowanie lub pomijanie kandydatów na podstawie cech innych niż ich kwalifikacje zawodowe."
+  },
+  {
+    "question": "Co oznacza skrót LGBTQ+?",
+    "options": {
+      "a": "Grupa międzynarodowych organizacji pozarządowych.",
+      "b": "Osoby posługujące się językiem znaków.",
+      "c": "Skrót odnoszący się do osób o różnej orientacji seksualnej i tożsamości płciowej."
+    },
+    "correct_answer": "c",
+    "explanation": "LGBTQ+ to społeczność osób o różnorodnych orientacjach seksualnych i tożsamościach płciowych."
+  },
+  {
+    "question": "Jak inkluzywny rekruter powinien napisać ogłoszenie o pracę?",
+    "options": {
+      "a": "Używając języka, który odwołuje się do konkretnej płci.",
+      "b": "Skupiając się na twardych wymaganiach i doświadczeniu, pomijając miękkie umiejętności.",
+      "c": "Używając języka neutralnego płciowo, skupiając się na wymaganiach, które mają znaczenie dla pracy, a nie na cechach osobistych."
+    },
+    "correct_answer": "c",
+    "explanation": "Ogłoszenie o pracę powinno być napisane w sposób neutralny, aby przyciągnąć szeroką gamę kandydatów, niezależnie od płci czy pochodzenia."
+  }
+]

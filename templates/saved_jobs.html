@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Saved Jobs{% endblock %}
+
+{% block content %}
+<div class="content-section">
+  <h2 data-i18n="savedOffers">Zapisane Oferty</h2>
+  <div id="saved-jobs-list" class="job-list">
+    {% if jobs %}
+      {% for job in jobs %}
+        <div class="job-card" data-job-id="{{ job.id }}">
+          <div class="company-info">
+            <h3>{{ job.company }}</h3>
+          </div>
+          <h4>{{ job.title }}</h4>
+          <p><i class="fas fa-map-marker-alt"></i> {{ job.location }}</p>
+          <div class="job-card-buttons" style="margin-top: auto; display: flex; gap: 10px;">
+            <a href="{{ job.link }}" target="_blank" class="view-offer-button" style="flex-grow: 1;"><i class="fas fa-eye"></i> <span data-i18n="viewOfferButton"></span></a>
+            <button class="delete-saved-job-btn"><i class="fas fa-trash"></i> <span data-i18n="delete"></span></button>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p data-i18n="noSavedOffers">Nie masz jeszcze żadnych zapisanych ofert.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<div class="content-section">
+  <div class="about-me-header">
+    <h2 data-i18n="aboutMe">O mnie</h2>
+    <div class="about-me-controls">
+      <button id="edit-profile-btn" class="btn btn-primary edit-btn"><i class="fas fa-pencil-alt"></i> <span data-i18n="editButton">Edytuj</span></button>
+      <button id="save-profile-btn" class="btn btn-success save-btn" style="display: none;"><i class="fas fa-save"></i> <span data-i18n="saveButton">Zapisz</span></button>
+      <button id="cancel-edit-btn" class="btn btn-secondary cancel-btn" style="display: none;"><i class="fas fa-times"></i> <span data-i18n="cancelButton">Anuluj</span></button>
+    </div>
+  </div>
+
+  <form id="profile-form" method="POST" action="{{ url_for('about_me') }}">
+    {{ form.hidden_tag() }}
+    <fieldset id="profile-fieldset" class="form-group" disabled>
+      <div class="form-field">
+        {{ form.first_name.label(class="form-control-label", **{'data-i18n': 'firstName'}) }}
+        {{ form.first_name(class="form-control form-control-lg", maxlength=30) }}
+      </div>
+      <div class="form-field">
+        {{ form.last_name.label(class="form-control-label", **{'data-i18n': 'lastName'}) }}
+        {{ form.last_name(class="form-control form-control-lg", maxlength=30) }}
+      </div>
+      <div class="form-field">
+        {{ form.date_of_birth.label(class="form-control-label", style="text-transform: uppercase; font-size: 1.2em;", **{'data-i18n': 'dateOfBirth'}) }}
+        {{ form.date_of_birth(class="form-control", type="date", placeholder="DD.MM.RRRR") }}
+      </div>
+       <div class="form-field">
+        {{ form.schools.label(class="form-control-label", **{'data-i18n': 'schools'}) }}
+        {{ form.schools(class="form-control form-control-lg", maxlength=30) }}
+      </div>
+      <hr>
+      <!-- Sekcja Doświadczenie Zawodowe -->
+      <h3 data-i18n="professionalExperience">Doświadczenie zawodowe</h3>
+      <div id="experience-section">
+        {% for exp in profile.experiences %}
+        <div class="experience-entry">
+          <div class="form-field"><label data-i18n="jobTitle">Stanowisko</label><input type="text" name="experience_job_title[]" value="{{ exp.job_title }}" class="form-control" maxlength="30"></div>
+          <div class="form-field"><label data-i18n="company">Firma</label><input type="text" name="experience_company[]" value="{{ exp.company }}" class="form-control" maxlength="30"></div>
+          <div class="form-field"><label data-i18n="startDate">Data rozpoczęcia</label><input type="date" name="experience_start_date[]" value="{{ exp.start_date }}" class="form-control" placeholder="DD.MM.RRRR"></div>
+          <div class="form-field"><label data-i18n="endDate">Data zakończenia</label><input type="date" name="experience_end_date[]" value="{{ exp.end_date }}" class="form-control" placeholder="DD.MM.RRRR"></div>
+          <div class="form-field"><label data-i18n="description">Opis</label><textarea name="experience_description[]" class="form-control experience-description" maxlength="30" readonly>{{ exp.description }}</textarea></div>
+          <button type="button" class="btn btn-danger remove-entry-btn" data-i18n="remove">Usuń</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" id="add-experience-btn" class="btn btn-success save-btn" data-i18n="addExperience" style="display: none;">Dodaj doświadczenie</button>
+
+      <hr>
+      <!-- Sekcja Kursy i Certyfikaty -->
+      <h3 data-i18n="coursesCertificates">Kursy i certyfikaty</h3>
+      <div id="courses-section">
+        {% for course in profile.courses %}
+        <div class="course-entry">
+          <div class="form-field"><label data-i18n="courseName">Nazwa kursu</label><input type="text" name="course_name[]" value="{{ course.name }}" class="form-control" maxlength="30"></div>
+          <div class="form-field"><label data-i18n="organizer">Organizator</label><input type="text" name="course_organizer[]" value="{{ course.organizer }}" class="form-control" maxlength="30"></div>
+          <div class="form-field"><label data-i18n="completionDate">Data ukończenia</label><input type="date" name="course_end_date[]" value="{{ course.end_date }}" class="form-control" placeholder="DD.MM.RRRR"></div>
+          <button type="button" class="btn btn-danger remove-entry-btn" data-i18n="remove">Usuń</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" id="add-course-btn" class="btn btn-success save-btn" data-i18n="addCourse" style="display: none;">Dodaj kurs</button>
+    </fieldset>
+  </form>
+</div>
+
+<!-- Szablony do dynamicznego dodawania -->
+<template id="experience-template">
+  <div class="experience-entry">
+    <div class="form-field"><label data-i18n="jobTitle">Stanowisko</label><input type="text" name="experience_job_title[]" class="form-control" maxlength="30"></div>
+    <div class="form-field"><label data-i18n="company">Firma</label><input type="text" name="experience_company[]" class="form-control" maxlength="30"></div>
+    <div class="form-field"><label data-i18n="startDate">Data rozpoczęcia</label><input type="date" name="experience_start_date[]" class="form-control" placeholder="DD.MM.RRRR"></div>
+    <div class="form-field"><label data-i18n="endDate">Data zakończenia</label><input type="date" name="experience_end_date[]" class="form-control" placeholder="DD.MM.RRRR"></div>
+    <div class="form-field"><label data-i18n="description">Opis</label><textarea name="experience_description[]" class="form-control experience-description" maxlength="30" readonly></textarea></div>
+    <button type="button" class="btn btn-danger remove-entry-btn" data-i18n="remove">Usuń</button>
+  </div>
+</template>
+
+<template id="course-template">
+  <div class="course-entry">
+    <div class="form-field"><label data-i18n="courseName">Nazwa kursu</label><input type="text" name="course_name[]" class="form-control" maxlength="30"></div>
+    <div class="form-field"><label data-i18n="organizer">Organizator</label><input type="text" name="course_organizer[]" class="form-control" maxlength="30"></div>
+    <div class="form-field"><label data-i18n="completionDate">Data ukończenia</label><input type="date" name="course_end_date[]" class="form-control" placeholder="DD.MM.RRRR"></div>
+    <button type="button" class="btn btn-danger remove-entry-btn" data-i18n="remove">Usuń</button>
+  </div>
+</template>
+{% endblock %}

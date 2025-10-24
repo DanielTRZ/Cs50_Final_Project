@@ -1,0 +1,142 @@
+[
+    {
+        "company": "InclusiveTech",
+        "title": "Frontend Developer",
+        "location": "Warsaw",
+        "link": "https://example.com/job1",
+        "type": "Full-time",
+        "experience": "Mid",
+        "description": "We are looking for an experienced React/Vue developer to join our innovative team.",
+        "inclusion_tags": ["LGBTQ+ friendly", "Gender equality", "Remote-friendly"]
+    },
+    {
+        "company": "Rainbow Corp",
+        "title": "Marketing Specialist",
+        "location": "Krakow",
+        "link": "https://example.com/job2",
+        "type": "Full-time",
+        "experience": "Junior",
+        "description": "Join our dynamic marketing team and help build global campaigns.",
+        "inclusion_tags": ["LGBTQ+ inclusive", "Parent-friendly"]
+    },
+    {
+        "company": "Open Minds",
+        "title": "UX Designer",
+        "location": "Remote",
+        "link": "https://example.com/job3",
+        "type": "Contract",
+        "experience": "Senior",
+        "description": "We are looking for a passionate UX/UI designer to build intuitive and accessible interfaces.",
+        "inclusion_tags": ["Disability-friendly", "Neurodiversity inclusive"]
+    },
+    {
+        "company": "Tech for All",
+        "title": "Backend Engineer",
+        "location": "Gdansk",
+        "link": "https://example.com/job4",
+        "type": "Full-time",
+        "experience": "Mid",
+        "description": "Design and develop scalable backend systems using Python/Node.js.",
+        "inclusion_tags": ["LGBTQ+ friendly", "Open to seniors", "Cultural diversity"]
+    },
+    {
+        "company": "Equity Solutions",
+        "title": "Data Analyst Intern",
+        "location": "Wroclaw",
+        "link": "https://example.com/job5",
+        "type": "Internship",
+        "experience": "Entry-level",
+        "description": "Data analysis internship with the opportunity to grow in Big Data.",
+        "inclusion_tags": ["Inclusive hiring", "Women in Tech"]
+    },
+    {
+        "title": "Frontend Developer",
+        "company": "TechCorp",
+        "location": "Warsaw",
+        "type": "Full-time",
+        "experience": "Mid",
+        "description": "Work in a team developing modern web applications.",
+        "link": "https://example.com/job/1",
+        "inclusion_tags": ["LGBTQ+ friendly", "Gender equality", "Disability access"]
+    },
+    {
+        "title": "HR Manager",
+        "company": "InclusiveWorks",
+        "location": "Krakow",
+        "type": "Full-time",
+        "experience": "Senior",
+        "description": "Help build an inclusive workplace culture.",
+        "link": "https://example.com/job/2",
+        "inclusion_tags": ["Cultural diversity", "Parent-friendly", "Open to seniors"]
+    },
+    {
+        "title": "UX Designer",
+        "company": "Designify",
+        "location": "Remote",
+        "type": "Part-time",
+        "experience": "Junior",
+        "description": "Design accessible and inclusive user experiences for all audiences.",
+        "link": "https://example.com/job/3",
+        "inclusion_tags": ["Disability-friendly", "Neurodiverse inclusive"]
+    },
+    {
+        "title": "Project Manager",
+        "company": "Unity Group",
+        "location": "Poznan",
+        "type": "Full-time",
+        "experience": "Mid-Senior",
+        "description": "Manage cross-functional teams in an inclusive work environment.",
+        "link": "https://example.com/job/6",
+        "inclusion_tags": ["LGBTQ+ inclusive", "Equal pay commitment"]
+    },
+    {
+        "title": "Customer Support Specialist",
+        "company": "HelpHub",
+        "location": "Remote",
+        "type": "Full-time",
+        "experience": "Entry-level",
+        "description": "Provide excellent support for international clients in a diversity-first company.",
+        "link": "https://example.com/job/7",
+        "inclusion_tags": ["Remote-friendly", "Cultural diversity", "Inclusive hiring"]
+    },
+    {
+        "company": "PolskaTech",
+        "title": "Junior Developer",
+        "location": "Wrocław",
+        "link": "https://example.com/job8",
+        "type": "Full-time",
+        "experience": "Junior",
+        "description": "Poszukujemy młodych talentów do zespołu developerskiego. Szkolenia i mentoring gwarantowane.",
+        "inclusion_tags": ["LGBTQ+ friendly", "Open to juniors"]
+    },
+    {
+        "company": "Innowacje Sp. z o.o.",
+        "title": "Senior DevOps Engineer",
+        "location": "Gdańsk",
+        "link": "https://example.com/job9",
+        "type": "Full-time",
+        "experience": "Senior",
+        "description": "Doświadczony inżynier DevOps do pracy nad innowacyjnymi projektami chmurowymi.",
+        "inclusion_tags": ["LGBTQ+ inclusive", "Equal pay commitment"]
+    },
+    {
+        "company": "Kreatywni",
+        "title": "Mid-level Graphic Designer",
+        "location": "Kraków",
+        "link": "https://example.com/job10",
+        "type": "Full-time",
+        "experience": "Mid",
+        "description": "Projektowanie graficzne z naciskiem na dostępność i inkluzywność.",
+        "inclusion_tags": ["Disability-friendly", "Cultural diversity"]
+    },
+    {
+        "company": "StartIT",
+        "title": "Praktykant ds. Marketingu",
+        "location": "Poznań",
+        "link": "https://example.com/job11",
+        "type": "Internship",
+        "experience": "Entry-level",
+        "description": "Praktyki w dziale marketingu z możliwością rozwoju i zatrudnienia.",
+        "inclusion_tags": ["Inclusive hiring", "Parent-friendly"]
+    }
+]

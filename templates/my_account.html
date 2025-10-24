@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Moje Konto{% endblock %}
+
+{% block content %}
+<div class="content-section">
+  <h2 data-i18n="myAccount">Moje Konto</h2>
+  <p data-i18n="myAccountSubtitle">Zarządzaj swoim profilem, aplikacjami i zapisanymi ofertami.</p>
+  <div class="account-menu">
+    <ul class="list-group">
+      <li class="list-group-item"><a href="{{ url_for('about_me') }}" data-i18n="aboutMe">O mnie</a></li>
+      <li class="list-group-item"><a href="{{ url_for('my_cv') }}" data-i18n="myCv">Moje CV</a></li>
+      <li class="list-group-item"><a href="{{ url_for('my_applications') }}" data-i18n="myApplications">Moje aplikacje</a></li>
+      <li class="list-group-item"><a href="{{ url_for('saved_jobs') }}" data-i18n="savedOffers">Zapisane oferty</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
